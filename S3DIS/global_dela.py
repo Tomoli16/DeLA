@@ -308,7 +308,7 @@ class Stage(nn.Module):
         # Flash Attention Block (separate from traditional Block)
         self.use_flash_attn_block = getattr(args, 'use_flash_attn_blocks', False)
         self.run_mamba = getattr(args, 'run_mamba', False)
-        if self.use_flash_attn_block:
+        if self.use_flash_attn_block and last:
             # Flash Attn depth
             flash_attn_layers = getattr(args, 'flash_attn_layers', 2)
 
